@@ -1,0 +1,706 @@
+Aprendiendo JavaScript.
+
+En este momento estoy en la sección 3.
+
+Objetivos:
+
+ Aprender los siguientes temas:
+
+- ¿Qué son los primitivos?
+- Palabras reservadas
+- Arreglos
+- Objetos literales
+- Funciones básicas
+- Retorno de las funciones 
+- Ejercicios y ejemplos con cada tipo expuesto
+
+
+
+Primitivos:
+
+	         Null -  Sin valor en lo absoluto,
+	
+	Undefined - Una variable declarada que aún 
+                            no se le asigna valor.
+
+
+
+Cada ves que mires un [  ] eso es un arreglo.
+
+//-------------------------------------------//
+
+Ejemplo:
+Si estás en src/blackjack/usecases/index.js y quieres importar otro archivo que está en la misma carpeta, usas:
+
+import './archivo.js';
+-----------------------------------------------
+Importar un archivo en la misma carpeta
+
+import './crear-deck.js';
+
+Usa ./ porque el archivo está al mismo nivel.
+-----------------------------------------------
+
+importar un archivo en una subcarpeta
+
+import './usecases/crear-deck.js';
+Agreagas el nombre de la subcarpeta ( usecases ).
+-----------------------------------------------
+
+Importar un archivo en la carpeta de arriba
+
+import '../baraja.js';
+../ significa "sube una carpeta".
+-----------------------------------------------
+
+importar desde dos niveles arriba
+
+import '../../main.js';
+Cada ../ sube un nivel
+-----------------------------------------------
+
+Cuándo no usar ./ o ../
+
+Si no usas ./ ni ../ ,JavaScript (y Vite) piensa que quieres importar un paquete de node_modules.
+Ejemplo:
+
+import React from 'react';
+Aquí no hay ./ porque React es un paquete instalado, no un archivo local.
+-----------------------------------------------
+
+Resumen rápido
+
+    ./  -> el archivo está en la misma carpeta.
+    ../ -> el archivo está en la carpeta de arriba.	
+    ../../ -> subes dos niveles.
+    Sin ./ -> es un paquete de node_modules.
+
+
+//-------------------------------------------//
+
+array.metodo() método (Es método porque lleva parentesis)
+
+
+array.length propiedad (Se distingue porque no tiene parentesis)
+//-------------------------------------------//
+
+Parámetro:  Es el nombre de la variable que se 
+                     escribe en la definición o constructor.
+		     
+		     Son como "espacios reservados" que 
+                     dicen: "esta función espera recibir 
+                     algo aquí".
+
+Ejemplo: 
+
+    function saludar(nombre) { // <--    ' nombre' es 
+        console.log(`Hola, ${nombre}`);     un 
+}                                                              parámetro
+
+
+En la clase:
+
+
+ class Persona {
+	constructor(edad) {   //  <-- 'edad' es un 
+            this.edad = edad;               parámetro
+	}
+}
+
+
+-----------------------------------------------
+-----------------------------------------------
+
+
+Argumento:  Es el valor real que pasas a la función 
+                     o constructor cuando la llamas.
+
+			
+		     Es lo que rellena esos "espacios 
+                     reservados".
+
+
+Ejemplo:
+
+	saludar('Ana'); // <-- 'Ana' es un argumento
+
+	const p = new Persona(17); // <-- 17 es un 
+                                                              argumento
+
+-----------------------------------------------
+
+Diferencia clave
+
+ . Parámetro -> lo declaras en la definición.
+ . Argumento -> lo das al llamar la función o crear 
+   el objeto.
+
+Piensa que:
+
+ . El parámetro es como la etiqueta en una caja 
+   vacía.
+
+ . El argumento es el objeto real que pones dentro 
+   de la caja.
+
+-----------------------------------------------
+
+Ejemplo juntos
+
+
+function sumar(a, b) {  //  'a'  y  'b'  = parámetros 
+	return a + b;
+}
+
+console.log(sumar(3,4)); //  '3'  y  '4' = argumentos
+//  Resultado: 7
+
+-----------------------------------------------
+
+En clase:
+
+
+class libro {
+	constructor(titulo, autor) {  //  parámetros
+		this.titulo = titulo;
+		this.autor = autor;
+	}
+}
+									 
+                                                                 argumentos
+const 1 = new Libro('El quijote', 'Cervantes');  //  
+console.log(1.titulo); //  "El quijote"    
+
+-----------------------------------------------
+
+Resumen rápido:
+ 
+  . Parámetros = variable en la  definición (como el 
+    hueco vacío).    
+
+  . Argumento = valor real que rellena el parámetro al usar la función/constructor.
+
+
+//-------------------------------------------//
+
+Diferencias entre  (=)
+
+Si es  "="  Es de asignación
+Si es "=="  Evalúa cual quiera  de los tipos, puede ser strin, buleano, etc.
+Si es "===" Evaúa si es igual o no solo con el mismo tipo de dato.  
+
+//-------------------------------------------//
+*Analogía para recordarlo siempre.
+
+piensa en while como:
+
+"Mientras no llueva, seguiré jugando en el parque."
+
+. Si empieza a llover (condición falsa), dejas de 
+  jugar.
+. Si no llueve (condición verdadera), sigues y 
+  sigues.
+
+
+
+//-------------------------------------------//
+
+
+/* bucle while.
+*
+*  ¿Qué es un bucle?
+
+*  Un bucle es una estructura que permite repetir 
+*  instrucciones varias veces sin necesidad de 
+*  escribirlas una y otra vez.
+
+
+*El bucle while.
+
+*   La palabra while en inglés significa "mientras".
+*  Así que el bucle while se puede leer como:
+
+*    "Mientras la condición sea verdadera, repite el 
+*      bloque de código."
+
+
+*Sintaxis:
+
+*   while (condición) {
+           // código que se repite
+*    ]
+ 
+* - Condición -> Es una expresión que puede ser 
+*     true (verdadero) o false (falso).
+* - Si la condición es true, el código dentro de las 
+*    llaves {  } se ejecuta. 
+* - Si la condición es false, el bucle se detiene.
+
+
+* Ejemplo básico
+
+*  Imagina que quieres contar desde 1 hasta 5:
+
+
+let numero = 1;
+
+while (numero <= 5) {
+	console.log("Número: "  + numero);
+	numero++;  // Incrementa en 1
+}
+
+
+* Explicación paso a paso:
+
+. numero = 1
+. Pregunta: ¿ numero <= 5 ? => Sí,porque 1 es menor 
+  o igual a 5.
+	-> Se ejecuta console.log("Número: 1").
+	-> Luego numero++ lo convierte en 2.
+. Vuelve al inicio: ¿ 2 <= 5 ? -> Sí -> imprime y 
+  aumenta.
+. Esto sigue hasta que numero sea 6.
+. ¿ 6 <= 5 ? -> No -> el bucle se detiene.
+
+Resultado en console:
+	
+	Número: 1
+	Número: 2
+	Número: 3
+	Número: 4
+	Número: 5
+
+
+
+* Diferencia con do...while
+
+. while -> primero verifica la condición, luego 
+  ejecuta.
+.do...while -> primero ejecuta una vez, luego 
+ verifica.
+
+*Ejemplo comparado:
+
+
+let x = 5;
+
+while (x < 5) {
+	console.log("while: " + x); //  ❌  Nunca entra 
+         x++;                                              porque la 
+}                                                            condición es 
+                                                              falsa
+
+
+()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()()
+
+
+do {
+   console.log("do while: " + x);  // ✅ Se ejecuta al 
+    x++;                                                  menos una 
+} while (x < 5);                                      vez
+
+
+*/
+
+//-------------------------------------------//
+
+¿Qué es un for?
+
+Es una estructura de control repetitiva. Sirve para ejecutar un bloque de código varias veces, de forma controlada, sin tener que escribirlo manualmente.
+*
+*
+*
+Estructura básica 
+
+ for (inicialización; condición; actualización) {
+	// Bloque de código que se repite
+}
+*
+*
+*
+Variantes 
+ . Inicialización distinta
+   Puedes iniciar con otro valor o incluso varias 
+   variables
+-----------------------------------------------
+	for (let i = 10; i > 0; i--) {
+	  console.log(i);
+}
+-----------------------------------------------
+
+
+ . Sin alguna parte
+   Todas las secciones son opcionales.
+-----------------------------------------------
+         let i = 0;
+	for ( ; i < 3; ) {
+	   console.log(i);
+	   i++;
+}
+-----------------------------------------------
+
+
+ . Bucle infinito (no recomendado sin control):
+-----------------------------------------------
+	for (: :) {
+	   // Se repite para siempre (hay que romperlo 
+                con break)
+}
+-----------------------------------------------
+
+Palabras clave dentro del for
+
+  . break      : Sale completamente del bucle.
+  . Continue : Salta a la  siguiente iteración (omite lo 
+    que falta en esa vuelta).
+
+Ejemplo:
+    
+    for ( let i = 0; i < 5; i++) {
+       if (i === 2) continue;  // salta el número 2
+       if (i === 4) break;      //  termina en el 3
+       console.log(i);
+}	
+
+-----------------------------------------------
+
+En resumen:
+
+El for es muy flexible. Sirve cuando sabes cuántas veces quieres repetir un bloque, porque combina en una sola línea la inicialización, la condición y la actualización.
+
+////////////////////////////////////////////////////////////
+
+
+¿ Qué es for...of ?
+
+Es una estructura de bucle introducida en ES6 (ECMAScript 2015) que sirve para recorrer elementos de un objeto iterable (por ejemplo: arreglos, cadenas de texto, Map, Set, entre otros).
+
+-----------------------------------------------
+Es diferente de for...in, que recorre propiedades de un objeto.
+
+
+for...of  recorre directamente los valores de un iterable.
+-----------------------------------------------
+
+
+Sintaxis básica
+
+    for (const variable of iterable) {
+  	  // código que se ejecuta en cada iteración
+}
+-----------------------------------------------
+
+Ejemplo con un Array
+
+const frutas = ["manzana", "banana", "pera"];
+
+ for (const fruta of frutas) {
+	console.log(fruta);
+}
+-----------------------------------------------
+
+Ejemplo con un String
+
+const texto = "Hola";
+
+
+for (const letra of texto) {
+ 	console.log(letra);
+}
+
+-----------------------------------------------
+
+Ejemplo con Set
+
+
+
+const números = new set([1,2,3,4]);
+  
+
+	for (const numero of números) {
+		console.log(numero);
+}
+
+-----------------------------------------------
+
+
+Diferencia con for...in
+
+ . for ...in -> recorre índices o claves.
+ . for...of -> recorre valores.
+
+Ejemplos:
+
+const colores = ["rojo", "verde", "azul"];
+
+for (const indeice in colores) {
+	console.log(índice);  // 0, 1, 2
+}
+
+for (const color of colores) {
+	console.log(color;   // rojo, verde, azul
+}
+
+
+
+
+
+
+
+//-------------------------------------------//
+
+
+/* Arreglos.
+*
+*  "Son un objeto muy parecido a una lista de
+*   información, que contienen un grupo de 
+*   elementos"
+
+
+*   Let videoJuegos = ['Mario 3', 'Megaman',
+*   'Chrono Trigger'];
+
+
+*   Usualmente, esa información dentro del arreglo *   es del mismo tipo de dato...
+
+ 
+
+*   ¿Qué es un array?
+
+*  Un array es una estructura de datos que te 
+*  permite guardar múltiples valores en una sola 
+*  variable.
+
+
+* Ejemplo: en lugar de guardar cinco frutas en 
+* cinco variables distintas, las puedes poner dentro 
+* de un array.
+
+*/
+
+//-------------------------------------------//
+
+¿Qué son get y set ?
+
+Son palabras clave que se usan dentro de objetos o clases en JavaScript para crear propiedades especiales llamadas accesores:
+
+   . get : define una función que se ejecuta cuando 
+     accedes a una propiedad (cuando la "lees").
+
+   . set : define una función que se ejecuta cuando 
+     asignas un valor a esa propiedad ( cuando la 
+     "escribes").
+
+____________________________________________________
+
+¿Qué es get?
+
+ . get define un método accesor que actúa como 
+   una propiedad de solo lectura.
+
+ . Lo usas para obtener (leer) un valor.
+
+ . Se comporta como si fuera una propiedad 
+   normal, pero en realidad corre una función.
+
+
+
+
+¿Qué es set?
+
+  . set define un método accesor que se ejecuta al 
+    asignar un valor a la propiedad.
+
+  . Se usa para validar, modificar o controlar cómo 
+    se asigna el dato.
+
+
+Resumido:
+
+ . Sin get y set : las propiedades se leen y escriben 
+   directamente.
+
+ . Con get : al leer, puedes devolver el valor  
+   transformado o calculado.
+
+ . Con set : al asignar, puedes controlar o validar el 
+   valor antes de guardarlo.
+
+//-------------------------------------------//
+
+"New".
+
+En resumen:
+
+ . new es necesario porque:
+	. Crea el objeto vacío.
+	. Conecta el objeto con el prototipo de la clase.
+	. Llama al constructor con ese objeto como 
+          this.
+	. Devuelve la nueva instancia.
+ . Sin new, una clase no funciona porque no fue 
+   diseñada para usarse como función normal.
+	
+//-------------------------------------------//
+
+¿Qué hace super?
+
+Cuando usas extends y defines un constructor en la clase hija: 
+
+ . Debes llamar a super(...) antes de usar this.
+ . super(...) ejecuta el contructor de la clase padre.
+
+Ejemplo:
+
+class Hijo extends Persona {
+	constructor(nombre) {
+	   super(nombre);
+	    this.tipo = "Hijo";
+    }
+}
+
+
+//-------------------------------------------//
+
+
+"static".
+
+Resumen:
+
+	. static crea métodos/propiedades que se 
+          llaman con la clase, no con los objetos.
+
+	. Útil para funciones o datos compartidos que 
+          no dependen de cada instancia.
+
+	. Diferencia:
+	
+		. Objeto.métodoNormal()
+		. Clase.métodoEstático()
+
+//-------------------------------------------//
+
+
+vite:
+
+Comandos más usados.
+
+ . npm run dev -> inicia el servidor de desarrollo.
+ . npm run build -> crea la versión optimizada para 
+                               producción.
+ . npm run preview -> simula cómo se vería el buld 
+                                     en un servidor real.
+
+Resumen:
+
+	. Vite es una herramienta moderna para 
+           desarrollar y empaquetar aplicaciones web.
+	. Su mayor ventaja es la velocidad y la 
+          simplicidad.
+	. Lo usas en dos fases:
+		. Desarrollo ( npm run dev ) -> rápido, con 
+                                                                  recarga 
+                                                                instantánea.
+		. Build ( npm run build ) -> genera 
+                                                            archivos 
+                                                            optimizados 
+                                                            para 
+                                                            producción.
+ 
+//-------------------------------------------//
+
+
+import:
+
+Sirve para traer código de otro módulo.
+
+Ejemplo:
+
+import { sumar } from './math.js';  //  import 
+                                                           nombrado
+
+import saludar from './saludo.js';  //  import  default
+
+-----------------------------------------------
+
+Ventajas de los módulos
+
+- Organización -> divides tu app en archivos más 
+                              pequeños y fáciles de manejar.
+
+- Reutilización -> puedes usar el mismo código en 
+                             diferentes partes del proyecto.
+
+- Legibilidad -> es más fácil entender qué hace 
+                           cada parte.
+
+- Mantenimiento -> Si hay un error, sabes en qué 
+                                 archivo buscar.
+
+- Scope seguro -> lo que defines dentro de un 
+                               módulo no se mezcla con 
+                               variables globales (evitas 
+                               choques de nombre).
+-----------------------------------------------
+
+Resumen corto
+
+- Un módulo = un archivo JS.
+
+- export ->  sacas funciones, variables o clases.
+
+- import -> traes lo que exportó otro archivo.
+
+- Tipos de export: nombrados y por defecto.
+
+- Sirven para organizar proyectos grandes y 
+   mantener el código limpio.
+
+
+//-------------------------------------------//
+
+GIT:
+
+1- git init
+2- git add .
+3- git reset .
+4- git commit
+5- git checkout -- .
+6- git log
+7- git commit --amend
+8- git checkout -b rama-heroes
+9- git checkout master
+10- git branch -d rama-heroes
+11-  git push
+12- git commit -am
+
+//-------------------------------------------// 
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
